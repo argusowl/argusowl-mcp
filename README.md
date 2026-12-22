@@ -98,6 +98,20 @@ claude mcp add --transport http argusowl https://mcp.argusowl.com/mcp
 }
 ```
 
+### Cline
+
+In `cline_mcp_settings.json` set the transport type, otherwise Cline uses the legacy SSE transport:
+
+```json
+{
+  "mcpServers": {
+    "argusowl": { "type": "streamableHttp", "url": "https://mcp.argusowl.com/mcp" }
+  }
+}
+```
+
+Step-by-step notes for AI agents that install servers: [llms-install.md](llms-install.md).
+
 ### Clients that only run local (stdio) servers
 
 ```json
