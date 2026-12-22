@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.argusowl/shop-scanner",
+  "title": "ArgusOwl website scanner",
+  "description": "Scan any website or shop: EU price, legal, cookie, accessibility, security and AI chat issues.",
+  "version": "2.0.0",
+  "websiteUrl": "https://argusowl.com",
+  "repository": {
+    "url": "https://github.com/argusowl/argusowl-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.argusowl.com/mcp"
+    }
+  ]
+}

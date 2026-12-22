@@ -1,0 +1,16 @@
+{
+  "name": "argusowl-mcp",
+  "version": "2.0.0",
+  "description": "MCP server for ArgusOwl: scan any website or online shop for EU consumer, privacy, accessibility and AI transparency rules and basic web security, with fixes and legal basis.",
+  "mcpName": "com.argusowl/shop-scanner",
+  "bin": { "argusowl-mcp": "bin/argusowl-mcp.js" },
+  "files": ["bin/", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/*.test.js" },
+  "keywords": ["mcp", "model-context-protocol", "ecommerce", "shopify", "eu", "gdpr", "cookie-consent", "accessibility", "omnibus", "gpsr", "ai-act", "shop-audit"],
+  "homepage": "https://argusowl.com/mcp",
+  "repository": { "type": "git", "url": "git+https://github.com/argusowl/argusowl-mcp.git" },
+  "bugs": { "url": "https://github.com/argusowl/argusowl-mcp/issues" },
+  "license": "MIT",
+  "author": "ArgusOwl"
+}
