@@ -12,6 +12,7 @@
   <a href="https://registry.modelcontextprotocol.io/v0/servers?search=com.argusowl/shop-scanner"><img src="https://img.shields.io/badge/MCP_Registry-com.argusowl%2Fshop--scanner-2563eb" alt="MCP Registry"></a>
   <a href="https://github.com/argusowl/argusowl-mcp/actions/workflows/test.yml"><img src="https://github.com/argusowl/argusowl-mcp/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb" alt="MIT license"></a>
+  <a href="https://glama.ai/mcp/servers/argusowl/argusowl-mcp"><img src="https://glama.ai/mcp/servers/argusowl/argusowl-mcp/badges/score.svg" alt="ArgusOwl on Glama"></a>
 </p>
 
 # ArgusOwl MCP server
@@ -47,7 +48,7 @@ Claude and other clients: see [Set up](#set-up). Then ask:
 
 | Tool | What it does |
 |---|---|
-| `scan_website` | Scans a website or shop (domain or any URL of it) and returns the report. Waits up to 40 seconds (55 at most); if the scan is still running, the answer has the `scan_id`. Streams progress to clients that send a `progressToken`. A site scanned in the last 24 hours returns the saved result. Optional `country`, `region` (`eu`/`us`), `locale` (`en`, `de`, `pl`, `ru`). |
+| `scan_website` | Scans a website or shop (domain or any URL of it) and returns the report. Waits up to 40 seconds (55 at most); if the scan is still running, the answer has the `scan_id`. Streams progress to clients that send a `progressToken`. A site scanned in the last 24 hours returns the saved result. Optional `country`, `region` (`eu`/`us`), `locale` (`en`, `de`, `pl`). |
 | `get_scan_report` | Report of a scan by `scan_id`. `include: "all"` also lists checks that passed, could not run (with the reason) or did not apply, and every page read. |
 | `show_scan_report` | Shows the report as an interactive card (MCP Apps, `ui://argusowl/report-v1.html`) in clients that support it, such as ChatGPT and Claude. |
 | `explain_check` | Explains a check by id, code or finding ref (`PRICE_REF_30D`, `P1`, `AO-P1`): what it looks at, why it matters, fix steps, legal provisions for a country. |
@@ -67,12 +68,13 @@ all other tools only read ArgusOwl's own data.
   countdown timers and "only N left", discount claims, crossed-out prices for US sales.
 - **Legal pages**: imprint, terms, withdrawal information, model form and withdrawal button, cancel button for
   subscriptions, privacy policy, consumer dispute resolution notice, outdated references.
-- **Cookies and trackers**: consent banner, reject on the first layer, cookies and trackers before consent and after
-  reject, trackers named in the privacy policy, Global Privacy Control, remote Google Fonts.
+- **Cookies and trackers**: consent banner, reject on the first layer, cookies and trackers before consent and
+  after reject, trackers named in the privacy policy, remote Google Fonts.
 - **Accessibility**: accessibility statement (European Accessibility Act, BFSG) and an automated axe test.
 - **Product data**: GPSR manufacturer details, guarantee notice, green claims, review verification notice.
 - **Security basics**: HTTPS and HSTS, DMARC, JavaScript libraries with known vulnerabilities.
-- **AI chatbot**: "you are talking to an AI" disclosure (EU AI Act Art. 50).
+- **AI chatbot**: "you are talking to an AI" disclosure (EU AI Act Art. 50), what the chat stores and contacts before
+  consent, accessibility of the chat window. The chat is only opened and read, no message is sent.
 
 `list_checks` returns the current list with legal references.
 
@@ -135,6 +137,11 @@ message to the hosted endpoint. The scanner itself is a hosted service and is no
 - "Which ArgusOwl checks apply to a shop selling to Austria?"
 - "Check the cookie banner and the imprint of shop.example."
 
+## Try it on Glama
+
+On the [Glama listing](https://glama.ai/mcp/servers/argusowl/argusowl-mcp) you can browse the server's tools, check its
+quality score and test it online with MCP Inspector before installing.
+
 ## Limits
 
 - Up to 10 new scans a day per caller and one new scan a day per site. Saved results (24 hours) do not count.
@@ -142,8 +149,8 @@ message to the hosted endpoint. The scanner itself is a hosted service and is no
 - A site can opt out with a `Disallow` rule for `ArgusOwlScanner` in its robots.txt.
 - Scan results are kept for 90 days.
 
-Monitoring, PDF reports and the "mystery shopper" test of a shop's AI chatbot (only on domains whose ownership is
-confirmed) are in the ArgusOwl web app.
+PDF reports are in the ArgusOwl web app. Monitoring and the "mystery shopper" test of a shop's AI chatbot (only on
+domains whose ownership is confirmed) are coming there soon.
 
 ## Privacy Policy
 
